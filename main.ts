@@ -1,18 +1,22 @@
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
+import fs from "fs";
+import path from "path";
 
-const HOOK = "HOOK: 06:00 alarm, 'My wallet moved while I slept' - loop: how much?";
-const CAP = "CAP: word-by-word bold yellow low-center, $+verbs glow.";
-const BEATS = "BEATS: 0-2; 3-10 2:00/3:30/5:00; 11-18 fail; 19-25 balance; 26-30 Q->Ep2.";
-const CHAIN = "CHAIN: Kling/ElevenLabs/CapCut 9:16 30fps.";
-const SERIES = "SERIES: same frame/font/loop.";
-const ENTRY = [HOOK, CAP, BEATS, CHAIN, SERIES].join(" ");
-if (ENTRY.length < 1 || ENTRY.length > 280) {
-  throw new Error(`entry length ${ENTRY.length} outside gate 1-280`);
+process.umask(0o022);
+
+const hook = "0-2 06:00 alarm,+$41:'AI farmed asleep—how?'";
+const caption = " Anton bottom,wordwise,yellow$=proof,verb=act.";
+const beats =
+  "2-9 02:00 claims faucet;9-16 03:30 swap>stable;16-21 05:00 stakes;21-25 rehook fail-$3;25-30 $38 left:'Riskier next?'";
+const chain = " Kling9:16/30,ElevenLabs calm1.05,CapCut2w,cut@beat;";
+const series = "same locks repeat.";
+const formula = hook + caption + beats + chain + series;
+
+if (formula.length < 1 || formula.length > 280) {
+  throw new Error("entry.txt must be 1 to 280 characters");
 }
 
 const outDir = process.env.OUTPUT_DIR || "/output";
-process.umask(0o022);
-mkdirSync(outDir, { recursive: true, mode: 0o755 });
-const outFile = `${outDir}/entry.txt`;
-writeFileSync(outFile, ENTRY, "utf8");
-chmodSync(outFile, 0o644);
+fs.mkdirSync(outDir, { recursive: true, mode: 0o755 });
+const outFile = path.join(outDir, "entry.txt");
+fs.writeFileSync(outFile, formula, "utf8");
+fs.chmodSync(outFile, 0o644);
